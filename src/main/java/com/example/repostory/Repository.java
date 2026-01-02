@@ -5,7 +5,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
-import java.util.Base64;
 import java.util.List;
 
 import com.example.dto.EmployeeDto;
@@ -107,10 +106,7 @@ public class Repository {
             e.printStackTrace();
         }
 
-        // byte[]をBase64にエンコード
-        String base64 = Base64.getEncoder().encodeToString(bytes);
-
-        streamFile.setStreamFile(base64);
+        streamFile.setStreamFile(bytes);
 
         em.persist(streamFile);
     }
@@ -119,9 +115,8 @@ public class Repository {
     public InputStream downloadFile(int id) {
         String jpql = " SELECT s FROM StreamFile s WHERE s.id = :id ";
         StreamFile streamFile = em.createQuery(jpql, StreamFile.class).setParameter("id", id).getSingleResult();
-        
-        // Base64をbyte[]にデコード
-        byte[] bytes = Base64.getDecoder().decode(streamFile.getStreamFile());
+
+        byte[] bytes = streamFile.getStreamFile();
 
         // byte[]をInputStreamに変換してリターン
         return new ByteArrayInputStream(bytes);

@@ -9,6 +9,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.PostPersist;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
@@ -19,7 +20,7 @@ import lombok.Setter;
 @Entity
 // uniqueConstraintsと@UniqueConstraint：複数カラムで一意性制約を付与する場合に使用。（単一カラムでももちろん可）
 // 単一カラムで一意性制約をかける場合は@Columnのunique = trueを記載すればOK（例：@Column(name = "id", unique = true)）
-@Table(schema = "jakartaee", name = "streamfile", uniqueConstraints = {@UniqueConstraint(columnNames = {"filename", "version"})})
+@Table(schema = "jakartaee", name = "streambytefile", uniqueConstraints = {@UniqueConstraint(columnNames = {"filename", "version"})})
 @Getter
 @Setter
 @EqualsAndHashCode(of = "{id}")
@@ -42,9 +43,9 @@ public class StreamFile implements Serializable {
 
     // 大きなバイナリや文字列を格納する際に使用
     // String型とbyte[]にのみ使用可能    
-    // @Lob ※Base64エンコードしたデータを@LabをつけてTEXT形で保存しようとすると、PostgresのLarge Objectの参照番号が入ってしまうため、本バージョンでは@Labを削除
-    @Column(name = "streamFile", columnDefinition = "TEXT")
-    private String streamFile;
+    // @Lob ※@LobをつけるとHibernateでBIGINTに変換されてINSERTされるので@Lobを削除
+    @Column(name = "streamFile", columnDefinition="BYTEA")
+    private byte[] streamFile;
 
     public StreamFile() {}
 
