@@ -24,7 +24,7 @@ CREATE TABLE jakartaee.streamfile (
     id INTEGER NOT NULL,
     filename VARCHAR(100),
     version DECIMAL(3, 1), 
-    streamfile TEXT NOT NULL,
+    streamfile BYTEA NOT NULL,
     PRIMARY KEY(id),
     UNIQUE (filename, version)
 );
